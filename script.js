@@ -112,6 +112,13 @@ const amenityCycle = [
   ["Área coberta", "Aceita pet", "Banheiro social"],
 ];
 
+const PRICE_MIN = 650;
+const PRICE_MAX = 1000;
+const priceSteps = Array.from(
+  { length: (PRICE_MAX - PRICE_MIN) / 50 + 1 },
+  (_, index) => PRICE_MIN + index * 50
+);
+
 const properties = neighborhoods.flatMap((neighborhood, neighborhoodIndex) => {
   return [0, 1].map((variant) => {
     const sequence = neighborhoodIndex * 2 + variant + 1;
@@ -119,7 +126,7 @@ const properties = neighborhoods.flatMap((neighborhood, neighborhoodIndex) => {
     const bathrooms = bedrooms >= 4 ? 2 : 1 + ((neighborhoodIndex + variant) % 2);
     const garage = (neighborhoodIndex + variant) % 3 === 0 ? 2 : (neighborhoodIndex + variant) % 2;
     const area = 54 + bedrooms * 18 + (neighborhoodIndex % 5) * 7 + variant * 9;
-    const price = roundPrice(720 + neighborhoodIndex * 48 + bedrooms * 145 + variant * 170);
+    const price = priceSteps[(sequence - 1) % priceSteps.length];
     const amenities = amenityCycle[(neighborhoodIndex + variant) % amenityCycle.length];
     const hasYard = amenities.includes("Quintal") || variant === 1;
     const petFriendly = amenities.includes("Aceita pet") || neighborhoodIndex % 4 === 0;
@@ -156,7 +163,7 @@ const currency = new Intl.NumberFormat("pt-BR", {
 const state = {
   search: "",
   neighborhood: "todos",
-  maxPrice: 2500,
+  maxPrice: PRICE_MAX,
   minBedrooms: "todos",
   garage: false,
   yard: false,
@@ -208,10 +215,6 @@ function initialize() {
   restoreOwnerPhone();
   bindEvents();
   renderProperties();
-}
-
-function roundPrice(value) {
-  return Math.round(value / 10) * 10;
 }
 
 function buildAmenities(seed, garage, hasYard, petFriendly) {
@@ -329,7 +332,7 @@ function bindEvents() {
 function resetFilters() {
   state.search = "";
   state.neighborhood = "todos";
-  state.maxPrice = 2500;
+  state.maxPrice = PRICE_MAX;
   state.minBedrooms = "todos";
   state.garage = false;
   state.yard = false;
@@ -338,7 +341,7 @@ function resetFilters() {
 
   elements.searchInput.value = "";
   elements.neighborhoodFilter.value = "todos";
-  elements.priceFilter.value = "2500";
+  elements.priceFilter.value = String(PRICE_MAX);
   elements.garageFilter.checked = false;
   elements.yardFilter.checked = false;
   elements.petFilter.checked = false;
@@ -492,7 +495,7 @@ function buildActiveText(count) {
   const parts = [];
   if (state.search) parts.push(`busca "${state.search}"`);
   if (state.neighborhood !== "todos") parts.push(state.neighborhood);
-  if (state.maxPrice < 2500) parts.push(`até ${currency.format(state.maxPrice)}`);
+  if (state.maxPrice < PRICE_MAX) parts.push(`até ${currency.format(state.maxPrice)}`);
   if (state.minBedrooms !== "todos") parts.push(`${state.minBedrooms}+ quartos`);
   if (state.garage) parts.push("com garagem");
   if (state.yard) parts.push("com quintal");
