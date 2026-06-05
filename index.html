@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Vitrine funcional de casas para aluguel de Maria Deusa em Paudalho, Pernambuco."
+    />
+    <title>Aluguéis Maria Deusa | Casas em Paudalho</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <span class="brand-mark">MD</span>
+        <span>
+          <strong>Aluguéis Maria Deusa</strong>
+          <small>Paudalho, Pernambuco</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#imoveis">Imóveis</a>
+        <a href="#bairros">Bairros</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">40 opções em 20 bairros</p>
+          <h1 id="hero-title">Casas para alugar com atendimento direto de Maria Deusa</h1>
+          <p>
+            Encontre casas em Paudalho por bairro, preço, quartos e comodidades. Salve
+            favoritas, compare opções e gere uma mensagem pronta para visitar o imóvel.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#imoveis">
+              <span aria-hidden="true">⌕</span>
+              Ver casas
+            </a>
+            <button class="button button-secondary" id="open-shortlist" type="button">
+              <span aria-hidden="true">♡</span>
+              Favoritas
+            </button>
+          </div>
+        </div>
+
+        <form class="quick-search" id="quick-search" aria-label="Busca rápida de imóveis">
+          <label for="search-input">Buscar por bairro ou detalhe</label>
+          <div class="search-row">
+            <input
+              id="search-input"
+              name="search"
+              type="search"
+              placeholder="Ex.: Centro, quintal, garagem"
+              autocomplete="off"
+            />
+            <button class="button button-dark" type="submit">Buscar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="stats-strip" aria-label="Resumo da vitrine">
+        <article>
+          <strong id="total-homes">40</strong>
+          <span>casas cadastradas</span>
+        </article>
+        <article>
+          <strong>20</strong>
+          <span>bairros atendidos</span>
+        </article>
+        <article>
+          <strong id="average-price">R$ 0</strong>
+          <span>aluguel médio</span>
+        </article>
+        <article>
+          <strong id="favorite-count">0</strong>
+          <span>favoritas salvas</span>
+        </article>
+      </section>
+
+      <section class="catalog" id="imoveis" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="catalog-title">Escolha a casa ideal</h2>
+          <p>
+            Use os filtros para encontrar rapidamente uma opção para morar, visitar ou
+            enviar para Maria Deusa.
+          </p>
+        </div>
+
+        <aside class="filters" aria-label="Filtros dos imóveis">
+          <div class="filter-group">
+            <label for="neighborhood-filter">Bairro</label>
+            <select id="neighborhood-filter">
+              <option value="todos">Todos os bairros</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="price-filter">
+              Até <span id="price-value">R$ 2.500</span>
+            </label>
+            <input id="price-filter" type="range" min="600" max="2500" step="50" value="2500" />
+          </div>
+
+          <fieldset class="filter-group segmented" id="bedroom-filter">
+            <legend>Quartos</legend>
+            <label>
+              <input type="radio" name="bedrooms" value="todos" checked />
+              <span>Todos</span>
+            </label>
+            <label>
+              <input type="radio" name="bedrooms" value="1" />
+              <span>1+</span>
+            </label>
+            <label>
+              <input type="radio" name="bedrooms" value="2" />
+              <span>2+</span>
+            </label>
+            <label>
+              <input type="radio" name="bedrooms" value="3" />
+              <span>3+</span>
+            </label>
+          </fieldset>
+
+          <div class="filter-group checks">
+            <label>
+              <input id="garage-filter" type="checkbox" />
+              <span>Garagem</span>
+            </label>
+            <label>
+              <input id="yard-filter" type="checkbox" />
+              <span>Quintal</span>
+            </label>
+            <label>
+              <input id="pet-filter" type="checkbox" />
+              <span>Aceita pet</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort-filter">Ordenar</label>
+            <select id="sort-filter">
+              <option value="recomendadas">Recomendadas</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="maior-area">Maior área</option>
+            </select>
+          </div>
+
+          <button class="button button-secondary reset-button" id="reset-filters" type="button">
+            Limpar filtros
+          </button>
+        </aside>
+
+        <div class="results-head">
+          <p><strong id="result-count">40</strong> casas encontradas</p>
+          <p id="active-filter-text">Mostrando todas as opções em Paudalho.</p>
+        </div>
+
+        <div class="property-grid" id="property-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="neighborhoods" id="bairros" aria-labelledby="neighborhoods-title">
+        <div class="section-heading">
+          <p class="eyebrow">Bairros</p>
+          <h2 id="neighborhoods-title">Duas casas em cada bairro de Paudalho</h2>
+          <p>
+            A lista foi organizada com base em bairros e localidades usados em consultas
+            de CEP. Os valores são demonstrativos para uma vitrine inicial.
+          </p>
+        </div>
+        <div class="neighborhood-list" id="neighborhood-list"></div>
+      </section>
+
+      <section class="contact" id="contato" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2 id="contact-title">Atendimento direto com Maria Deusa</h2>
+          <p>
+            Escolha uma casa e gere uma mensagem pronta. Se você informar o WhatsApp de
+            Maria Deusa, o site abre a conversa automaticamente; sem número, copia o texto.
+          </p>
+        </div>
+
+        <form class="contact-panel" id="contact-settings">
+          <label for="owner-phone">WhatsApp de Maria Deusa</label>
+          <div class="search-row">
+            <input
+              id="owner-phone"
+              type="tel"
+              inputmode="numeric"
+              placeholder="Ex.: 81999999999"
+              autocomplete="tel"
+            />
+            <button class="button button-dark" type="submit">Salvar</button>
+          </div>
+          <small id="phone-status">Número opcional, salvo apenas neste navegador.</small>
+        </form>
+      </section>
+    </main>
+
+    <dialog class="modal" id="property-modal" aria-labelledby="modal-title">
+      <div class="modal-content">
+        <button class="icon-button close-modal" type="button" aria-label="Fechar detalhes">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="shortlist-modal" aria-labelledby="shortlist-title">
+      <div class="modal-content">
+        <button class="icon-button close-shortlist" type="button" aria-label="Fechar favoritas">×</button>
+        <h2 id="shortlist-title">Casas favoritas</h2>
+        <div id="shortlist-body"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <p>
+        Vitrine demonstrativa criada para Maria Deusa em Paudalho, PE. Ajuste valores,
+        fotos e telefone antes de publicar comercialmente.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
